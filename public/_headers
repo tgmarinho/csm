@@ -1,4 +1,4 @@
-## Cabeçalhos - CSM Psicologia (Netlify)
+# Cabeçalhos - CSM Psicologia (Cloudflare Workers Static Assets)
 
 /*
   X-Content-Type-Options: nosniff
@@ -7,32 +7,44 @@
   Permissions-Policy: geolocation=(), microphone=(), camera=()
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
 
-# HTML: sempre revalida (conteúdo pode mudar)
+# HTML: sempre revalida para publicar atualizações imediatamente
 /*.html
   Cache-Control: public, max-age=0, must-revalidate
 
-# CSS/JS são versionados por hash de conteúdo em ?v= (ver scripts/stamp-assets.mjs,
-# rodado no build da Netlify), então cada versão é uma URL nova e immutable é
-# seguro: cache de 1 ano, visitas repetidas instantâneas, e a URL muda sozinha
-# quando o arquivo muda. NÃO volte a servir sem versão, ou devices ficam presos
-# na versão antiga por até 1 ano.
-/assets/css/*
+/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/en/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/links/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/blog/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/en/blog/
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Assets gerados pelo Astro têm hash de conteúdo no nome (CSS, JS, AVIF, WebP)
+/_astro/*
   Cache-Control: public, max-age=31536000, immutable
-/assets/js/*
-  Cache-Control: public, max-age=31536000, immutable
-# Fontes têm nomes versionáveis por arquivo e mudam raramente.
+
+# Fontes auto-hospedadas
 /assets/fonts/*
   Cache-Control: public, max-age=31536000, immutable
-# Imagens não são versionadas; cache longo com revalidação em segundo plano
-# reduz alertas de repeat visit sem deixar logo/preview presos por tempo demais.
+
+# Imagens públicas (OG cards versionados, ícones, schema)
 /assets/img/*
   Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
 
 # Arquivos para máquinas
 /sitemap.xml
   Cache-Control: public, max-age=86400
+
 /robots.txt
   Cache-Control: public, max-age=86400
+
 /llms.txt
   Content-Type: text/plain; charset=utf-8
   Cache-Control: public, max-age=86400

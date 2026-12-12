@@ -1,0 +1,83 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import SiteHeader from "../../../components/SiteHeader.astro";
+import SiteFooter from "../../../components/SiteFooter.astro";
+import { homeEn } from "../../../data/home";
+import { SITE_URL } from "../../../data/site";
+
+const canonical = `${SITE_URL}/en/blog/`;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Blog",
+      "@id": `${canonical}#blog`,
+      url: canonical,
+      name: "Texts to begin caring for emotional health",
+      description:
+        "Articles about online therapy, CBT, anxiety, ADHD, depression and emotional health by Carla Suzana Marinho.",
+      inLanguage: "en",
+      publisher: {
+        "@type": "Organization",
+        name: "CSM Psychology",
+        url: `${SITE_URL}/en/`
+      },
+      blogPost: homeEn.blog.posts.map((p) => ({
+        "@type": "BlogPosting",
+        url: `${SITE_URL}${p.href}`
+      }))
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${canonical}#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/en/` },
+        { "@type": "ListItem", position: 2, name: "Blog", item: canonical }
+      ]
+    }
+  ]
+};
+---
+
+<BaseLayout
+  lang="en"
+  title="Blog | Carla Suzana Marinho"
+  description="Articles about online therapy, CBT, anxiety, ADHD, depression and emotional health by Carla Suzana Marinho."
+  canonical={canonical}
+  hreflangPt={`${SITE_URL}/blog/`}
+  hreflangEn={canonical}
+  ogType="website"
+  ogTitle="Blog | Carla Suzana Marinho"
+  ogDescription="Introductory texts about therapy, CBT and adult emotional health."
+  jsonLd={jsonLd}
+>
+  <SiteHeader lang="en" langSwitchHref="/blog/" langSwitchLabel="PT" />
+
+  <main id="content" class="blog-shell">
+    <section class="blog-hero">
+      <div>
+        <p class="section-kicker">Blog</p>
+        <h1>Texts to begin caring for emotional health</h1>
+      </div>
+      <p>
+        Top of funnel content for people researching therapy, CBT, anxiety, ADHD, depression and
+        online therapy.
+      </p>
+    </section>
+
+    <section class="post-list" aria-label="Article list" data-animate>
+      {homeEn.blog.posts.map((post) => (
+        <article class="blog-card">
+          <span>{post.tag}</span>
+          <h2>
+            <a href={post.href}>{post.title}</a>
+          </h2>
+          <p>{post.description}</p>
+        </article>
+      ))}
+    </section>
+  </main>
+
+  <SiteFooter lang="en" backLink={{ label: "Back to home", href: "/en/" }} />
+</BaseLayout>

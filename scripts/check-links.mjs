@@ -2,7 +2,7 @@
 import { spawn } from "node:child_process";
 import { createServer } from "node:net";
 
-const PUBLIC_DIR = "public";
+const DIST_DIR = "dist";
 const HOST = "127.0.0.1";
 const READY_TIMEOUT_MS = 15_000;
 
@@ -72,7 +72,7 @@ const stopServer = async (child) => {
 
 const port = await getOpenPort();
 const rootUrl = `http://${HOST}:${port}/`;
-const server = spawn(commandFor("serve"), [PUBLIC_DIR, "-l", String(port)], {
+const server = spawn(commandFor("serve"), [DIST_DIR, "-l", String(port)], {
   env: { ...process.env, NO_COLOR: "1" },
   stdio: ["ignore", "ignore", "inherit"]
 });

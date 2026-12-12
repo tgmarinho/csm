@@ -1,0 +1,129 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+import WhatsAppIcon from "../../components/WhatsAppIcon.astro";
+import { ptTopics, type TopicPageData } from "../../data/topics";
+import { CONTACT, OG_IMAGES, SITE_URL } from "../../data/site";
+
+export function getStaticPaths() {
+  return ptTopics.map((topic) => ({
+    params: { slug: topic.slug },
+    props: { topic }
+  }));
+}
+
+interface Props {
+  topic: TopicPageData;
+}
+
+const { topic } = Astro.props;
+const enPath = topic.hreflangEn.replace(SITE_URL, "");
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "MedicalWebPage",
+      "@id": `${topic.canonical}#webpage`,
+      url: topic.canonical,
+      name: topic.schemaName,
+      inLanguage: "pt-BR",
+      description: topic.schemaDescription,
+      about: topic.schemaAbout,
+      audience: { "@type": "PatientsAudience" },
+      lastReviewed: topic.lastReviewed,
+      primaryImageOfPage: OG_IMAGES["pt-BR"].url,
+      author: { "@type": "Person", name: CONTACT.name, url: `${SITE_URL}/` },
+      publisher: { "@type": "Organization", name: "CSM Psicologia", url: `${SITE_URL}/` }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${topic.canonical}#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Início", item: `${SITE_URL}/` },
+        { "@type": "ListItem", position: 2, name: "Atendimento", item: `${SITE_URL}/#atendimento` },
+        { "@type": "ListItem", position: 3, name: topic.breadcrumbLabel, item: topic.canonical }
+      ]
+    },
+    ...(topic.faqs.length > 0
+      ? [
+          {
+            "@type": "FAQPage",
+            "@id": `${topic.canonical}#faq`,
+            mainEntity: topic.faqs.map((faq) => ({
+              "@type": "Question",
+              name: faq.question,
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: faq.schemaAnswer
+              }
+            }))
+          }
+        ]
+      : [])
+  ]
+};
+---
+
+<BaseLayout
+  lang="pt-BR"
+  title={topic.title}
+  description={topic.description}
+  keywords={topic.keywords}
+  canonical={topic.canonical}
+  hreflangPt={topic.hreflangPt}
+  hreflangEn={topic.hreflangEn}
+  ogType="article"
+  ogTitle={topic.ogTitle}
+  ogDescription={topic.ogDescription}
+  twitterDescription={topic.twitterDescription || topic.ogDescription}
+  jsonLd={jsonLd}
+>
+  <SiteHeader lang="pt-BR" langSwitchHref={enPath} langSwitchLabel="EN" />
+
+  <main id="conteudo" class="article-shell">
+    <nav class="breadcrumb" aria-label="Você está aqui">
+      <ol>
+        <li><a href="/#inicio">Início</a></li>
+        <li><a href="/#atendimento">Atendimento</a></li>
+        <li><span aria-current="page">{topic.breadcrumbLabel}</span></li>
+      </ol>
+    </nav>
+    <p class="article-meta">{topic.articleMeta}</p>
+    <h1>{topic.headline}</h1>
+    <p class="article-lead">{topic.lead}</p>
+    <article class="article-body">
+      <Fragment set:html={topic.bodyHtml} />
+      <div class="article-cta">
+        <h2>{topic.ctaTitle}</h2>
+        <p>{topic.ctaText}</p>
+        <a
+          class="btn btn-primary"
+          href={CONTACT.whatsappPt}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <WhatsAppIcon size={18} />
+          {topic.ctaButton}
+        </a>
+      </div>
+    </article>
+
+    {topic.faqs.length > 0 && (
+      <section class="article-faq" aria-labelledby={topic.faqHeadingId || "faq-topic"}>
+        <h2 id={topic.faqHeadingId || "faq-topic"}>{topic.faqHeading}</h2>
+        <div class="faq-list">
+          {topic.faqs.map((faq) => (
+            <details>
+              <summary>{faq.question}</summary>
+              <p>{faq.answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    )}
+  </main>
+
+  <SiteFooter lang="pt-BR" backLink={{ label: "Voltar para temas", href: "/#atendimento" }} />
+</BaseLayout>

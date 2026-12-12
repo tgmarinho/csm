@@ -1,0 +1,112 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+import WhatsAppIcon from "../../components/WhatsAppIcon.astro";
+import { ptBlogPosts, type BlogPost } from "../../data/blog";
+import { CONTACT, OG_IMAGES, SITE_URL } from "../../data/site";
+
+export function getStaticPaths() {
+  return ptBlogPosts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post }
+  }));
+}
+
+interface Props {
+  post: BlogPost;
+}
+
+const { post } = Astro.props;
+const enPath = post.hreflangEn.replace(SITE_URL, "");
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": `${post.canonical}#article`,
+      url: post.canonical,
+      headline: post.headline,
+      description: post.description,
+      inLanguage: "pt-BR",
+      image: OG_IMAGES["pt-BR"].url,
+      datePublished: post.datePublished,
+      dateModified: post.dateModified,
+      author: {
+        "@type": "Person",
+        name: CONTACT.name,
+        url: `${SITE_URL}/`
+      },
+      publisher: {
+        "@type": "Organization",
+        name: "CSM Psicologia",
+        url: `${SITE_URL}/`,
+        logo: {
+          "@type": "ImageObject",
+          url: `${SITE_URL}/assets/img/logo_psi_2.png`
+        }
+      },
+      mainEntityOfPage: {
+        "@type": "WebPage",
+        "@id": `${post.canonical}#webpage`
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${post.canonical}#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Início", item: `${SITE_URL}/` },
+        { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_URL}/blog/` },
+        { "@type": "ListItem", position: 3, name: post.headline, item: post.canonical }
+      ]
+    }
+  ]
+};
+---
+
+<BaseLayout
+  lang="pt-BR"
+  title={post.title}
+  description={post.description}
+  canonical={post.canonical}
+  hreflangPt={post.hreflangPt}
+  hreflangEn={post.hreflangEn}
+  ogType="article"
+  ogTitle={post.ogTitle}
+  ogDescription={post.ogDescription}
+  jsonLd={jsonLd}
+>
+  <SiteHeader lang="pt-BR" langSwitchHref={enPath} langSwitchLabel="EN" />
+
+  <main id="conteudo" class="article-shell">
+    <nav class="breadcrumb" aria-label="Você está aqui">
+      <ol>
+        <li><a href="/">Início</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><span aria-current="page">{post.headline}</span></li>
+      </ol>
+    </nav>
+    <p class="article-meta">{post.articleMeta}</p>
+    <h1>{post.headline}</h1>
+    <p class="article-lead">{post.lead}</p>
+    <article class="article-body">
+      <Fragment set:html={post.bodyHtml} />
+      <div class="article-cta">
+        <h2>{post.ctaTitle}</h2>
+        <p>{post.ctaText}</p>
+        <a
+          class="btn btn-primary"
+          href={CONTACT.whatsappPt}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <WhatsAppIcon size={18} />
+          {post.ctaButton}
+        </a>
+      </div>
+    </article>
+  </main>
+
+  <SiteFooter lang="pt-BR" backLink={{ label: "Voltar ao blog", href: "/blog/" }} />
+</BaseLayout>

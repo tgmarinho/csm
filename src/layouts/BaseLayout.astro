@@ -1,0 +1,145 @@
+---
+import "../styles/site.css";
+import { CONTACT, OG_IMAGES, type Locale } from "../data/site";
+import WhatsAppIcon from "../components/WhatsAppIcon.astro";
+
+interface Props {
+  lang: Locale;
+  title: string;
+  description: string;
+  keywords?: string;
+  canonical?: string;
+  hreflangPt?: string;
+  hreflangEn?: string;
+  robots?: string;
+  ogType?: "website" | "article" | "profile";
+  ogTitle?: string;
+  ogDescription?: string;
+  twitterDescription?: string;
+  jsonLd?: Record<string, unknown>;
+  skipHref?: string;
+  skipLabel?: string;
+  showWhatsappFloat?: boolean;
+}
+
+const {
+  lang,
+  title,
+  description,
+  keywords,
+  canonical,
+  hreflangPt,
+  hreflangEn,
+  robots = "index, follow, max-image-preview:large, max-snippet:160",
+  ogType = "website",
+  ogTitle = title,
+  ogDescription = description,
+  twitterDescription = ogDescription,
+  jsonLd,
+  skipHref = lang === "en" ? "#content" : "#conteudo",
+  skipLabel = lang === "en" ? "Skip to content" : "Pular para o conteúdo",
+  showWhatsappFloat = true
+} = Astro.props;
+
+const isEn = lang === "en";
+const ogLocale = isEn ? "en_US" : "pt_BR";
+const ogLocaleAlt = isEn ? "pt_BR" : "en_US";
+const ogSiteName = isEn ? "CSM Psychology" : "CSM Psicologia";
+const ogImage = OG_IMAGES[lang];
+const waGreeting = isEn
+  ? "Hi, Carla! I'd like to schedule a session."
+  : "Olá, Carla! Gostaria de agendar uma conversa.";
+const waFloatHref = `https://wa.me/5567996882030?text=${encodeURIComponent(waGreeting)}`;
+const waFloatLabel = isEn ? "Chat on WhatsApp" : "Falar no WhatsApp";
+const waFloatAria = isEn ? "Chat with Carla on WhatsApp" : "Conversar com a Carla no WhatsApp";
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content={robots} />
+    <meta name="author" content={CONTACT.name} />
+    <meta name="description" content={description} />
+    {keywords && <meta name="keywords" content={keywords} />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    {hreflangPt && <link rel="alternate" hreflang="pt-BR" href={hreflangPt} />}
+    {hreflangEn && <link rel="alternate" hreflang="en" href={hreflangEn} />}
+    {(hreflangPt || canonical) && (
+      <link rel="alternate" hreflang="x-default" href={hreflangPt ?? canonical} />
+    )}
+
+    <title>{title}</title>
+
+    <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16x16.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#3F556B" />
+
+    <link
+      rel="preload"
+      href="/assets/fonts/plus-jakarta-sans-latin-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/assets/fonts/cormorant-garamond-latin-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    {canonical && (
+      <>
+        <meta property="og:locale" content={ogLocale} />
+        <meta property="og:locale:alternate" content={ogLocaleAlt} />
+        <meta property="og:type" content={ogType} />
+        <meta property="og:site_name" content={ogSiteName} />
+        <meta property="og:title" content={ogTitle} />
+        <meta property="og:description" content={ogDescription} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:image" content={ogImage.url} />
+        <meta property="og:image:secure_url" content={ogImage.url} />
+        <meta property="og:image:type" content={ogImage.type} />
+        <meta property="og:image:width" content={String(ogImage.width)} />
+        <meta property="og:image:height" content={String(ogImage.height)} />
+        <meta property="og:image:alt" content={ogImage.alt} />
+
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={ogTitle} />
+        <meta name="twitter:description" content={twitterDescription} />
+        <meta name="twitter:image" content={ogImage.url} />
+        <meta name="twitter:image:alt" content={ogImage.alt} />
+      </>
+    )}
+
+    {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href={skipHref}>{skipLabel}</a>
+    <slot />
+    {showWhatsappFloat && (
+      <a
+        class="whatsapp-float is-hidden"
+        href={waFloatHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={waFloatAria}
+      >
+        <span class="whatsapp-float__label">{waFloatLabel}</span>
+        <span class="whatsapp-float__button" aria-hidden="true">
+          <WhatsAppIcon size={30} />
+        </span>
+      </a>
+    )}
+    <script>
+      import "../scripts/site.ts";
+    </script>
+  </body>
+</html>
