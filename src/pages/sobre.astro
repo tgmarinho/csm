@@ -1,0 +1,371 @@
+---
+import { Picture } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import WhatsAppIcon from "../components/WhatsAppIcon.astro";
+import { CONTACT, OG_IMAGES, SCHEMA_ALUMNI, SCHEMA_SAME_AS, SITE_URL } from "../data/site";
+import imgRetrato from "../assets/img/carla/carla-suzana-marinho-retrato.jpg";
+
+const canonical = `${SITE_URL}/sobre.html`;
+const ogImage = OG_IMAGES["pt-BR"];
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfilePage",
+      "@id": `${canonical}#webpage`,
+      url: canonical,
+      name: "Sobre | CSM Psicologia - Carla Suzana Marinho",
+      description:
+        "Trajetória, formação e abordagem de Carla Suzana Marinho, psicóloga clínica e neuropsicóloga em Dourados/MS.",
+      inLanguage: "pt-BR",
+      primaryImageOfPage: ogImage.url,
+      mainEntity: {
+        "@type": ["Person", "Psychologist"],
+        "@id": `${SITE_URL}/#psychologist`,
+        name: CONTACT.name,
+        jobTitle: "Psicóloga clínica e Neuropsicóloga",
+        description:
+          "Psicóloga clínica, neuropsicóloga e terapeuta cognitivo-comportamental (TCC) com mais de 12 anos de experiência, com terapia online em português e inglês e avaliação de TDAH presencial em Dourados/MS.",
+        url: `${SITE_URL}/`,
+        image: `${SITE_URL}/assets/img/carla/carla-suzana-marinho-retrato.jpg`,
+        telephone: CONTACT.phoneSchema,
+        email: CONTACT.email,
+        knowsLanguage: ["pt-BR", "en"],
+        knowsAbout: [
+          "TDAH",
+          "Ansiedade",
+          "Depressão",
+          "Burnout",
+          "Relacionamentos",
+          "Adolescentes",
+          "Neuropsicologia",
+          "Terapia cognitivo-comportamental",
+          "Terapia online"
+        ],
+        alumniOf: SCHEMA_ALUMNI,
+        areaServed: [
+          { "@type": "City", name: "Dourados" },
+          { "@type": "AdministrativeArea", name: "Mato Grosso do Sul" },
+          { "@type": "Country", name: "Brasil" },
+          "Brasileiros no exterior"
+        ],
+        sameAs: SCHEMA_SAME_AS
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${canonical}#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Início", item: `${SITE_URL}/` },
+        { "@type": "ListItem", position: 2, name: "Sobre", item: canonical }
+      ]
+    }
+  ]
+};
+---
+
+<BaseLayout
+  lang="pt-BR"
+  title="Sobre | CSM Psicologia - Carla Suzana Marinho"
+  description="Conheça Carla Suzana Marinho, psicóloga clínica, neuropsicóloga e terapeuta cognitivo-comportamental em Dourados/MS. Trajetória, formação e abordagem, com terapia online em português e inglês e avaliação de TDAH presencial."
+  canonical={canonical}
+  hreflangPt={canonical}
+  ogType="profile"
+  ogTitle="Sobre | CSM Psicologia - Carla Suzana Marinho"
+  ogDescription="Trajetória, formação e abordagem de Carla Suzana Marinho, psicóloga clínica e neuropsicóloga em Dourados/MS. Terapia online em português e inglês."
+  jsonLd={jsonLd}
+>
+  <SiteHeader lang="pt-BR" langSwitchHref="/en/" langSwitchLabel="EN" />
+
+  <main id="conteudo">
+    <section class="hero" aria-labelledby="sobre-title">
+      <div class="hero-copy">
+        <p class="hero-badge">Sobre mim</p>
+        <h1 id="sobre-title">
+          <span>Carla&nbsp;Suzana</span>
+          <span>Marinho</span>
+        </h1>
+        <p class="hero-lead">
+          Psicóloga clínica, neuropsicóloga e terapeuta cognitivo-comportamental, com atendimento
+          online para adolescentes e adultos.
+        </p>
+        <div class="hero-actions">
+          <a
+            class="btn btn-primary"
+            href={CONTACT.whatsappPt}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <WhatsAppIcon size={18} />
+            Agendar pelo WhatsApp
+          </a>
+          <a class="btn btn-secondary" href="/">Voltar ao início</a>
+        </div>
+      </div>
+
+      <div class="hero-media" role="group" aria-label="Carla Suzana Marinho no consultório">
+        <div class="hero-frame">
+          <Picture
+            src={imgRetrato}
+            formats={["avif", "webp"]}
+            widths={[320, 480, 640, 840]}
+            sizes="(max-width: 720px) 88vw, 420px"
+            alt="Carla Suzana Marinho, psicóloga clínica"
+            class="hero-main-img"
+            fetchpriority="high"
+            loading="eager"
+            decoding="async"
+          />
+        </div>
+        <div class="hero-note">
+          <span>Atendimento online</span>
+          <strong>Português e inglês para brasileiros e pessoas que falam inglês.</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="section intro-section" aria-labelledby="trajetoria-title" data-animate>
+      <p class="section-kicker">Trajetória</p>
+      <div class="intro-grid">
+        <div>
+          <h2 id="trajetoria-title">Atendimento acolhedor para abrir novas possibilidades.</h2>
+          <p class="section-lead">
+            Cuidar da saúde mental é um direito. O acolhimento e o vínculo terapêutico fazem parte
+            desse caminho.
+          </p>
+        </div>
+        <div class="rich-text">
+          <p>
+            Acredito que cada pessoa tem recursos para mudar o que deseja. Há momentos em que nos
+            sentimos desconectados de nós e dos outros; minha função é caminhar ao seu lado com
+            ética, escuta e técnicas fundamentadas na ciência psicológica.
+          </p>
+          <p>
+            Sou graduada em Psicologia pela Universidade Federal da Grande Dourados - UFGD (2014),
+            com formação em Desenvolvimento Humano e Aprendizagem pela Unesp - Bauru,
+            neuropsicologia pela IBNeuro e terapia cognitivo-comportamental pela PUC-PR.
+          </p>
+          <p>
+            Minha experiência inclui acompanhamento psicossocial de usuários e famílias, trabalho
+            com crianças, adolescentes, contexto escolar e vivências interculturais.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="formacao-title" data-animate>
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">Formação</p>
+          <h2 id="formacao-title">Base acadêmica e especializações</h2>
+        </div>
+        <p>
+          Formação continuada para unir escuta acolhedora e recursos fundamentados na ciência
+          psicológica.
+        </p>
+      </div>
+      <div class="cred-grid">
+        <div class="cred-card">
+          <span>Graduação</span>
+          <strong>Psicologia - UFGD (2014)</strong>
+          <p>Bacharelado e formação em Psicologia pela Universidade Federal da Grande Dourados.</p>
+        </div>
+        <div class="cred-card">
+          <span>Neuropsicologia</span>
+          <strong>Especialização - IBNeuro</strong>
+          <p>
+            Formação em neuropsicologia, base para a avaliação de TDAH e a compreensão do
+            funcionamento cognitivo.
+          </p>
+        </div>
+        <div class="cred-card">
+          <span>Abordagem</span>
+          <strong>TCC - PUC-PR</strong>
+          <p>
+            Terapia cognitivo-comportamental, com foco em pensamentos, emoções e comportamentos.
+          </p>
+        </div>
+        <div class="cred-card">
+          <span>Desenvolvimento</span>
+          <strong>Desenvolvimento Humano e Aprendizagem - Unesp/Bauru</strong>
+          <p>
+            Estudo do desenvolvimento ao longo das fases da vida, relações familiares e contexto
+            escolar.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section intro-section" aria-labelledby="abordagem-title" data-animate>
+      <p class="section-kicker">Abordagem clínica</p>
+      <div class="intro-grid">
+        <div>
+          <h2 id="abordagem-title">Um cuidado que respeita o seu ritmo.</h2>
+          <p class="section-lead">
+            A terapia é um espaço seguro para compreender o que está difícil e construir caminhos
+            possíveis.
+          </p>
+        </div>
+        <div class="rich-text">
+          <p>
+            Trabalho principalmente com a terapia cognitivo-comportamental (TCC), uma abordagem
+            baseada em evidências que observa como pensamentos, emoções e comportamentos se conectam
+            na sua rotina. A partir daí, construímos juntas e juntos estratégias concretas para o dia
+            a dia.
+          </p>
+          <p>
+            A neuropsicologia amplia esse olhar, ajudando a compreender aspectos de atenção,
+            memória, organização e funcionamento cognitivo - especialmente em processos de avaliação
+            de TDAH.
+          </p>
+          <p>
+            Nada é imposto: o processo é conduzido com ética, escuta e respeito à sua autonomia, sem
+            prometer resultados ou fórmulas prontas.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="publicos-title" data-animate>
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">Públicos atendidos</p>
+          <h2 id="publicos-title">Quem eu acompanho</h2>
+        </div>
+        <p>
+          Atendimento online para adolescentes e adultos, no Brasil e no exterior, em português e
+          inglês.
+        </p>
+      </div>
+      <div class="cred-grid">
+        <div class="cred-card">
+          <span>Adolescentes</span>
+          <strong>Escuta para a fase de mudanças</strong>
+          <p>
+            Acompanhamento adaptado ao desenvolvimento, em parceria com a família quando necessário.
+          </p>
+        </div>
+        <div class="cred-card">
+          <span>Adultos</span>
+          <strong>Ansiedade, TDAH, depressão e burnout</strong>
+          <p>
+            Cuidado para sobrecarga emocional, relacionamentos, autoconhecimento e momentos de
+            transição.
+          </p>
+        </div>
+        <div class="cred-card">
+          <span>Brasileiros no exterior</span>
+          <strong>Terapia em português a distância</strong>
+          <p>Apoio para adaptação, pertencimento e identidade de quem vive fora do Brasil.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section trust-section" aria-labelledby="principios-title" data-animate>
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">Princípios</p>
+          <h2 id="principios-title">Escuta, clareza e cuidado ético.</h2>
+        </div>
+        <p>
+          Por compromisso com sigilo e privacidade, este site não publica testemunhos de pacientes.
+        </p>
+      </div>
+      <div class="trust-card-grid">
+        <article class="trust-card">
+          <span>Escuta</span>
+          <p>Um espaço reservado para falar sobre o que está difícil sem julgamentos.</p>
+        </article>
+        <article class="trust-card">
+          <span>Clareza</span>
+          <p>Organização de pensamentos, emoções e padrões que aparecem na rotina.</p>
+        </article>
+        <article class="trust-card">
+          <span>Estratégia</span>
+          <p>Construção de caminhos possíveis para lidar com rotina, relações e escolhas.</p>
+        </article>
+        <article class="trust-card">
+          <span>Sigilo</span>
+          <p>Cuidado profissional, respeito à história de cada pessoa e privacidade.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="start-section" aria-labelledby="primeira-conversa-title" data-animate>
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">Jeito de trabalhar</p>
+          <h2 id="primeira-conversa-title">O que esperar da primeira conversa</h2>
+        </div>
+        <p>
+          Um começo tranquilo, sem julgamentos, para entender sua demanda e combinar os próximos
+          passos.
+        </p>
+      </div>
+      <div class="start-steps">
+        <div class="step">
+          <span class="step-num" aria-hidden="true">1</span>
+          <h3>Acolhimento</h3>
+          <p>
+            Você fala sobre o momento atual, suas dúvidas e o que motivou a busca por terapia.
+          </p>
+        </div>
+        <div class="step">
+          <span class="step-num" aria-hidden="true">2</span>
+          <h3>Compreensão da demanda</h3>
+          <p>
+            Observamos, com calma, os padrões de pensamentos, emoções e relações que aparecem no
+            sofrimento.
+          </p>
+        </div>
+        <div class="step">
+          <span class="step-num" aria-hidden="true">3</span>
+          <h3>Combinados claros</h3>
+          <p>
+            Definimos formato, frequência e próximos passos possíveis, sempre respeitando o seu
+            ritmo.
+          </p>
+        </div>
+      </div>
+      <p class="section-lead section-lead-spaced">
+        Limites do atendimento: a psicoterapia é um cuidado contínuo e não substitui atendimento de
+        urgência ou emergência. Em situações de risco, procure imediatamente os serviços de
+        emergência da sua região.
+      </p>
+    </section>
+
+    <section class="local-band" aria-labelledby="sobre-dourados-title" data-animate>
+      <div>
+        <p class="section-kicker">Dourados/MS</p>
+        <h2 id="sobre-dourados-title">
+          Psicóloga em Dourados/MS, com terapia online para todo o Brasil
+        </h2>
+        <p>
+          Baseada em Dourados/MS, atendo online pessoas de qualquer cidade e brasileiros no
+          exterior. A avaliação de TDAH acontece presencialmente na cidade.
+        </p>
+      </div>
+      <ul class="local-facts">
+        <li>Psicóloga em Dourados/MS</li>
+        <li>Terapia online em Dourados e no Brasil</li>
+        <li>Avaliação de TDAH presencial em Dourados</li>
+      </ul>
+    </section>
+
+    <section class="quote-section quote-section-spaced" aria-label="Agendamento" data-animate>
+      <div class="quote-inner">
+        <div class="quote-copy">
+          <p>Pronto para conversar sobre terapia?</p>
+        </div>
+        <div class="quote-action">
+          <a class="btn btn-light" href="/#contato">Ir para contato</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <SiteFooter lang="pt-BR" backLink={{ label: "Home", href: "/" }} />
+</BaseLayout>

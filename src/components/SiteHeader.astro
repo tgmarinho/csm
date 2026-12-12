@@ -1,0 +1,117 @@
+---
+import { Image } from "astro:assets";
+import logoImg from "../assets/img/logo_psi_2.png";
+import { CONTACT, type Locale } from "../data/site";
+
+interface NavItem {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  lang: Locale;
+  brandHref?: string;
+  navItems?: NavItem[];
+  langSwitchHref?: string;
+  langSwitchLabel?: string;
+}
+
+const {
+  lang,
+  brandHref = lang === "en" ? "/en/#home" : "/#inicio",
+  navItems,
+  langSwitchHref = lang === "en" ? "/" : "/en/",
+  langSwitchLabel = lang === "en" ? "PT-BR" : "EN"
+} = Astro.props;
+
+const isEn = lang === "en";
+const defaultItems: NavItem[] = isEn
+  ? [
+      { label: "About", href: "/en/#about" },
+      { label: "Care", href: "/en/#care" },
+      { label: "Office", href: "/en/#office" },
+      { label: "Blog", href: "/en/blog/" },
+      { label: "FAQ", href: "/en/#faq" }
+    ]
+  : [
+      { label: "Sobre", href: "/#sobre" },
+      { label: "Atendimento", href: "/#atendimento" },
+      { label: "Consultório", href: "/#consultorio" },
+      { label: "Blog", href: "/blog/" },
+      { label: "Dúvidas", href: "/#faq" }
+    ];
+
+const links = navItems ?? defaultItems;
+const waHref = isEn ? CONTACT.whatsappEn : CONTACT.whatsappPt;
+const otherLang = isEn ? "pt-BR" : "en";
+const switchAria = isEn
+  ? "Ver esta página em português do Brasil"
+  : "View this page in English";
+---
+
+<header
+  class="site-header"
+  aria-label={isEn ? "Main navigation" : "Navegação principal"}
+>
+  <a
+    class="brand"
+    href={brandHref}
+    aria-label={
+      isEn
+        ? "Carla Suzana Marinho Clinical psychologist and neuropsychologist"
+        : "Carla Suzana Marinho Psicóloga clínica e Neuropsicóloga"
+    }
+  >
+    <Image
+      src={logoImg}
+      alt={isEn ? "CSM Psychology" : "CSM Psicologia"}
+      width={80}
+      height={62}
+      format="webp"
+      loading="eager"
+    />
+    <span>
+      <strong>Carla Suzana Marinho</strong>
+      <small>
+        {isEn ? "Clinical psychologist and neuropsychologist" : "Psicóloga clínica e Neuropsicóloga"}
+      </small>
+    </span>
+  </a>
+
+  <p class="mobile-header-copy" aria-hidden="true">
+    <strong>{isEn ? "CSM Psychology" : "CSM Psicologia"}</strong>
+    <small>{isEn ? "Online and Dourados/MS" : "Online e Dourados/MS"}</small>
+  </p>
+
+  <nav
+    class="nav-links"
+    id="main-navigation"
+    aria-label={isEn ? "Page sections" : "Seções da página"}
+  >
+    {links.map((item) => <a href={item.href}>{item.label}</a>)}
+    <a
+      class="lang-link"
+      href={langSwitchHref}
+      hreflang={otherLang}
+      lang={otherLang}
+      aria-label={switchAria}
+    >
+      {langSwitchLabel}
+    </a>
+    <a class="nav-cta" href={waHref} target="_blank" rel="noopener noreferrer">
+      {isEn ? "Book" : "Agendar"}
+    </a>
+  </nav>
+
+  <button
+    class="nav-toggle"
+    type="button"
+    aria-expanded="false"
+    aria-controls="main-navigation"
+    aria-label={isEn ? "Open menu" : "Abrir menu"}
+    data-label-open={isEn ? "Open menu" : "Abrir menu"}
+    data-label-close={isEn ? "Close menu" : "Fechar menu"}
+  >
+    <span class="nav-toggle-bars" aria-hidden="true"></span>
+  </button>
+</header>

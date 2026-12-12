@@ -1,0 +1,544 @@
+---
+import { Image, Picture } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteHeader from "./SiteHeader.astro";
+import SiteFooter from "./SiteFooter.astro";
+import WhatsAppIcon from "./WhatsAppIcon.astro";
+import { buildHomeJsonLd, type HomeContent } from "../data/home";
+import { CONTACT, SITE_URL } from "../data/site";
+
+import logoImg from "../assets/img/logo_psi_2.png";
+import imgBlazerBege from "../assets/img/carla/carla-suzana-marinho-blazer-bege.jpg";
+import imgEmPe from "../assets/img/carla/carla-suzana-marinho-em-pe.jpg";
+import imgAtendimentoOnline from "../assets/img/carla/carla-suzana-marinho-atendimento-online.jpg";
+import imgPoltrona from "../assets/img/carla/carla-suzana-marinho-poltrona.jpg";
+import imgEstudoNotebook from "../assets/img/carla/carla-suzana-marinho-estudo-notebook.jpg";
+import imgClose from "../assets/img/carla/carla-suzana-marinho-close.jpg";
+import imgExterna from "../assets/img/carla/carla-suzana-marinho-externa.jpg";
+import imgRetrato from "../assets/img/carla/carla-suzana-marinho-retrato.jpg";
+import imgPoltronaSorriso from "../assets/img/carla/carla-suzana-marinho-poltrona-sorriso.jpg";
+import imgVestidoAzul from "../assets/img/carla/carla-suzana-marinho-vestido-azul-consultorio.jpg";
+import imgPoltronaSerena from "../assets/img/carla/carla-suzana-marinho-poltrona-serena.jpg";
+import imgEstudo from "../assets/img/carla/carla-suzana-marinho-estudo.jpg";
+
+interface Props {
+  content: HomeContent;
+}
+
+const { content } = Astro.props;
+const jsonLd = buildHomeJsonLd(content);
+
+const stripPhotos = [
+  imgEmPe,
+  imgAtendimentoOnline,
+  imgPoltrona,
+  imgBlazerBege,
+  imgEstudoNotebook,
+  imgClose,
+  imgExterna,
+  imgRetrato,
+  imgPoltronaSorriso,
+  imgVestidoAzul,
+  imgPoltronaSerena,
+  imgEstudo
+];
+---
+
+<BaseLayout
+  lang={content.lang}
+  title={content.meta.title}
+  description={content.meta.description}
+  keywords={content.meta.keywords}
+  canonical={content.meta.canonical}
+  hreflangPt={`${SITE_URL}/`}
+  hreflangEn={`${SITE_URL}/en/`}
+  ogType="website"
+  ogTitle={content.meta.title}
+  ogDescription={content.meta.ogDescription}
+  twitterDescription={content.meta.ogDescription}
+  jsonLd={jsonLd}
+  skipHref={`#${content.mainId}`}
+  skipLabel={content.skipLabel}
+>
+  <SiteHeader
+    lang={content.lang}
+    brandHref={`#${content.hero.id}`}
+    navItems={content.nav.items}
+    langSwitchHref={content.nav.langSwitch.href}
+    langSwitchLabel={content.nav.langSwitch.label}
+  />
+
+  <main id={content.mainId}>
+    <section class="hero" id={content.hero.id} aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="hero-badge">{content.hero.badge}</p>
+        <h1 id="hero-title">
+          <span>{content.hero.firstName}</span>
+          <span>{content.hero.lastName}</span>
+        </h1>
+        <p class="hero-lead">{content.hero.lead}</p>
+        <div class="hero-facts" role="group" aria-label={content.hero.factsAria}>
+          {content.hero.facts.map((fact) => <span>{fact}</span>)}
+        </div>
+        <div class="hero-actions" role="group" aria-label={content.hero.actionsAria}>
+          <a
+            class="btn btn-primary"
+            href={content.whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <WhatsAppIcon size={18} />
+            {content.hero.primaryCta}
+          </a>
+          <a class="btn btn-secondary" href={content.hero.secondaryHref}>
+            {content.hero.secondaryCta}
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-media" role="group" aria-label={content.hero.mediaAria}>
+        <div class="hero-seal" aria-hidden="true">
+          <Image
+            src={logoImg}
+            alt=""
+            width={107}
+            height={83}
+            format="webp"
+            loading="eager"
+          />
+        </div>
+        <div class="hero-frame">
+          <Picture
+            src={imgBlazerBege}
+            formats={["avif", "webp"]}
+            widths={[320, 480, 640, 840]}
+            sizes="(max-width: 720px) 88vw, 420px"
+            alt={content.hero.mainPhotoAlt}
+            class="hero-main-img"
+            fetchpriority="high"
+            loading="eager"
+            decoding="sync"
+          />
+        </div>
+        <div class="hero-note">
+          <span>{content.hero.noteLabel}</span>
+          <strong>{content.hero.noteText}</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id={content.care.id} aria-labelledby="care-section-title" data-animate>
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">{content.care.kicker}</p>
+          <h2 id="care-section-title">{content.care.title}</h2>
+        </div>
+        <p>{content.care.subtitle}</p>
+      </div>
+
+      <div class="focus-row" role="group" aria-label={content.care.focusAria}>
+        {content.care.focus.map((item) => (
+          <a class="focus-card" href={item.href}>
+            <span>{item.tag}</span>
+            <strong>{item.value}</strong>
+            <small>{item.note}</small>
+          </a>
+        ))}
+      </div>
+
+      <div class="service-grid" id={content.care.gridId}>
+        {content.care.services.map((service) => (
+          <a class="service-card" href={service.href}>
+            <span>{service.tag}</span>
+            <h3>{service.title}</h3>
+            <p>{service.description}</p>
+            <span class="service-more">{content.care.moreLabel}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="visual-strip" aria-label={content.stripAria} data-animate>
+      <div class="strip-track">
+        {stripPhotos.map((photo, index) => (
+          <div class="strip-item">
+            <Picture
+              src={photo}
+              formats={["avif", "webp"]}
+              widths={[240, 360, 560]}
+              sizes="(max-width: 720px) 200px, 290px"
+              alt={content.stripAlts[index]}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        ))}
+        {stripPhotos.map((photo) => (
+          <div class="strip-item" aria-hidden="true">
+            <Picture
+              src={photo}
+              formats={["avif", "webp"]}
+              widths={[240, 360, 560]}
+              sizes="(max-width: 720px) 200px, 290px"
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section
+      class="section intro-section"
+      id={content.about.id}
+      aria-labelledby="about-section-title"
+      data-animate
+    >
+      <p class="section-kicker">{content.about.kicker}</p>
+      <div class="intro-grid">
+        <div>
+          <h2 id="about-section-title">{content.about.title}</h2>
+          <p class="section-lead">{content.about.lead}</p>
+          {content.about.moreLinkHref && content.about.moreLinkLabel && (
+            <a class="text-cta-link" href={content.about.moreLinkHref}>
+              {content.about.moreLinkLabel}
+              <span aria-hidden="true">→</span>
+            </a>
+          )}
+        </div>
+        <div class="rich-text">
+          {content.about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+      </div>
+    </section>
+
+    <section class="profile-band" aria-label={content.profile.aria} data-animate>
+      <div class="profile-photo">
+        <Picture
+          src={imgPoltrona}
+          formats={["avif", "webp"]}
+          widths={[360, 560, 840]}
+          sizes="(max-width: 980px) 92vw, 480px"
+          alt={content.profile.photoAlt}
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <div class="profile-panel">
+        <p class="eyebrow">{content.profile.eyebrow}</p>
+        <h2>{content.profile.title}</h2>
+        <p>{content.profile.lead}</p>
+        <ul class="check-list">
+          {content.profile.bullets.map((bullet) => <li>{bullet}</li>)}
+        </ul>
+        <p class="profile-note">
+          <strong>{content.profile.note}</strong>
+        </p>
+      </div>
+    </section>
+
+    <section
+      class="section"
+      id={content.quickAnswers.id}
+      aria-labelledby="quick-answers-title"
+      data-animate
+    >
+      <div class="section-heading compact">
+        <p class="section-kicker">{content.quickAnswers.kicker}</p>
+        <h2 id="quick-answers-title">{content.quickAnswers.title}</h2>
+      </div>
+      <div class="qa-grid">
+        {content.quickAnswers.items.map((item) => (
+          <div class="qa-item">
+            <h3>{item.question}</h3>
+            <p>{item.answer}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section
+      class="section"
+      id={content.credibility.id}
+      aria-labelledby="credibility-title"
+      data-animate
+    >
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">{content.credibility.kicker}</p>
+          <h2 id="credibility-title">{content.credibility.title}</h2>
+        </div>
+        <p>{content.credibility.subtitle}</p>
+      </div>
+      <div class="cred-grid">
+        {content.credibility.items.map((item) => (
+          <div class="cred-card">
+            <span>{item.tag}</span>
+            <strong>{item.title}</strong>
+            <p>{item.description}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="session-section" aria-labelledby="session-title" data-animate>
+      <div class="session-card">
+        <div class="session-copy">
+          <p class="section-kicker">{content.session.kicker}</p>
+          <h2 id="session-title">{content.session.title}</h2>
+          <div class="session-steps">
+            {content.session.steps.map((step) => (
+              <div>
+                <span aria-hidden="true">{step.num}</span>
+                <strong>{step.title}</strong>
+                <p>{step.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div class="session-photo">
+          <Picture
+            src={imgAtendimentoOnline}
+            formats={["avif", "webp"]}
+            widths={[360, 560, 840]}
+            sizes="(max-width: 980px) 88vw, 440px"
+            alt={content.session.photoAlt}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section class="section payment-section" aria-labelledby="payment-title" data-animate>
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">{content.payments.kicker}</p>
+          <h2 id="payment-title">{content.payments.title}</h2>
+        </div>
+        <p>{content.payments.subtitle}</p>
+      </div>
+      <div class="payment-grid">
+        {content.payments.cards.map((card) => (
+          <article class={`payment-card${card.featured ? " featured" : ""}`}>
+            <span>{card.tag}</span>
+            <h3>{card.title}</h3>
+            <p>{card.description}</p>
+            <ul>
+              {card.bullets.map((b) => <li>{b}</li>)}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="quote-section" aria-label={content.quote.aria} data-animate>
+      <div class="quote-inner">
+        <div class="quote-copy">
+          {content.quote.isPortugueseHighlight ? (
+            <p>
+              <span class="quote-highlight-initial">C</span>omo é bom estar em paz consigo mesmo.{" "}
+              <span class="quote-highlight-initial">C</span>omo é bom fazer{" "}
+              <span class="quote-highlight-underlined">psicoterapia</span>.
+            </p>
+          ) : (
+            <p>{content.quote.textEn}</p>
+          )}
+        </div>
+        <div class="quote-action">
+          <Image
+            class="quote-logo"
+            src={logoImg}
+            alt=""
+            width={107}
+            height={83}
+            format="webp"
+            loading="lazy"
+            aria-hidden="true"
+          />
+          <a class="btn btn-light" href={content.quote.ctaHref}>
+            {content.quote.ctaLabel}
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section
+      class="section consultorio"
+      id={content.office.id}
+      aria-labelledby="office-title"
+      data-animate
+    >
+      <div class="consultorio-layout">
+        <div class="consultorio-copy">
+          <p class="section-kicker">{content.office.kicker}</p>
+          <h2 id="office-title">{content.office.title}</h2>
+          <p>{content.office.description}</p>
+        </div>
+        <div class="consultorio-photo">
+          <Picture
+            src={imgEstudo}
+            formats={["avif", "webp"]}
+            widths={[360, 560, 840]}
+            sizes="(max-width: 980px) 92vw, 520px"
+            alt={content.office.photoAlt}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section
+      class="local-band"
+      id={content.local.id}
+      aria-labelledby="dourados-title"
+      data-animate
+    >
+      <div>
+        <p class="section-kicker">{content.local.kicker}</p>
+        <h2 id="dourados-title">{content.local.title}</h2>
+        <p>{content.local.description}</p>
+      </div>
+      <ul class="local-facts">
+        {content.local.facts.map((fact) => <li>{fact}</li>)}
+      </ul>
+    </section>
+
+    <section
+      class="section blog-preview"
+      id={content.blog.id}
+      aria-labelledby="blog-title"
+      data-animate
+    >
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">{content.blog.kicker}</p>
+          <h2 id="blog-title">{content.blog.title}</h2>
+        </div>
+        <p>{content.blog.subtitle}</p>
+      </div>
+      <div class="blog-grid">
+        {content.blog.posts.map((post) => (
+          <article class="blog-card">
+            <span>{post.tag}</span>
+            <h3>
+              <a href={post.href}>{post.title}</a>
+            </h3>
+            <p>{post.description}</p>
+          </article>
+        ))}
+      </div>
+      <div class="blog-actions">
+        <a class="btn btn-secondary" href={content.blog.allHref}>
+          {content.blog.allLabel}
+        </a>
+      </div>
+    </section>
+
+    <section
+      class="section faq-section"
+      id={content.faq.id}
+      aria-labelledby="faq-title"
+      data-animate
+    >
+      <div class="section-heading compact">
+        <p class="section-kicker">{content.faq.kicker}</p>
+        <h2 id="faq-title">{content.faq.title}</h2>
+      </div>
+      <div class="faq-list">
+        {content.faq.items.map((item) => (
+          <details>
+            <summary>{item.question}</summary>
+            {item.answers.map((ans) => <p>{ans}</p>)}
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <section
+      class="start-section"
+      id={content.start.id}
+      aria-labelledby="start-title"
+      data-animate
+    >
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">{content.start.kicker}</p>
+          <h2 id="start-title">{content.start.title}</h2>
+        </div>
+        <p>{content.start.subtitle}</p>
+      </div>
+      <div class="start-steps">
+        {content.start.steps.map((step) => (
+          <div class="step">
+            <span class="step-num" aria-hidden="true">{step.num}</span>
+            <h3>{step.title}</h3>
+            <p>{step.description}</p>
+          </div>
+        ))}
+      </div>
+      <div class="start-actions">
+        <a
+          class="btn btn-primary"
+          href={content.whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <WhatsAppIcon size={18} />
+          {content.start.ctaLabel}
+        </a>
+      </div>
+    </section>
+
+    <section
+      class="contact-section"
+      id={content.contact.id}
+      aria-labelledby="contact-title"
+      data-animate
+    >
+      <div class="contact-card">
+        <div class="contact-copy">
+          <p class="section-kicker">{content.contact.kicker}</p>
+          <h2 id="contact-title">{content.contact.title}</h2>
+          <address>
+            <a href={CONTACT.emailHref}>{CONTACT.email}</a>
+            <a href={CONTACT.phoneHref}>{CONTACT.phoneDisplay}</a>
+            <span>{CONTACT.address.display}</span>
+            <span>{content.contact.locationNote}</span>
+          </address>
+          <div class="social-links" role="group" aria-label={content.contact.socialAria}>
+            <a href={CONTACT.social.instagram} target="_blank" rel="noopener noreferrer">
+              Instagram
+            </a>
+            <a href={CONTACT.social.facebook} target="_blank" rel="noopener noreferrer">
+              Facebook
+            </a>
+            <a href={CONTACT.social.linkedin} target="_blank" rel="noopener noreferrer">
+              LinkedIn
+            </a>
+          </div>
+        </div>
+        <div class="contact-whatsapp">
+          <span class="whatsapp-mark" aria-hidden="true">
+            <WhatsAppIcon size={28} />
+          </span>
+          <h3>{content.contact.whatsappTitle}</h3>
+          <p>{content.contact.whatsappLead}</p>
+          <a
+            class="btn btn-primary whatsapp-btn"
+            href={content.whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <WhatsAppIcon size={18} />
+            {content.contact.whatsappCta}
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <SiteFooter lang={content.lang} quoteLine={content.footer.quoteLine} />
+</BaseLayout>

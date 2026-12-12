@@ -1,7 +1,7 @@
 module.exports = {
   ci: {
     collect: {
-      staticDistDir: "./public",
+      staticDistDir: "./dist",
       url: [
         "http://localhost/",
         "http://localhost/en/",

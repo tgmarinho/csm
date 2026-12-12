@@ -1,0 +1,266 @@
+export interface BlogPost {
+  slug: string;
+  lang: "pt-BR" | "en";
+  title: string;
+  description: string;
+  canonical: string;
+  hreflangPt: string;
+  hreflangEn: string;
+  ogTitle: string;
+  ogDescription: string;
+  articleMeta: string;
+  headline: string;
+  lead: string;
+  bodyHtml: string;
+  ctaTitle: string;
+  ctaText: string;
+  ctaButton: string;
+  datePublished: string;
+  dateModified: string;
+}
+
+export const ptBlogPosts: BlogPost[] = [
+  {
+    "slug": "ansiedade-quando-buscar-terapia",
+    "lang": "pt-BR",
+    "title": "Ansiedade e terapia | Carla Suzana Marinho",
+    "description": "Saiba quando a ansiedade começa a interferir na rotina e pode ser um sinal para buscar terapia.",
+    "canonical": "https://csmpsicologia.com/blog/ansiedade-quando-buscar-terapia.html",
+    "hreflangPt": "https://csmpsicologia.com/blog/ansiedade-quando-buscar-terapia.html",
+    "hreflangEn": "https://csmpsicologia.com/en/blog/anxiety-when-to-seek-therapy.html",
+    "ogTitle": "Quando a ansiedade começa a pedir cuidado?",
+    "ogDescription": "Sinais de que a preocupação virou peso emocional na rotina.",
+    "articleMeta": "Ansiedade • 5 min de leitura",
+    "headline": "Quando a ansiedade começa a pedir cuidado?",
+    "lead": "A ansiedade faz parte da vida, mas pode virar sofrimento quando toma espaço demais na mente, no corpo e nas escolhas.",
+    "bodyHtml": "<p>Sentir ansiedade antes de uma reunião, uma conversa difícil ou uma mudança importante é comum. O corpo se prepara para agir, a atenção aumenta e a mente tenta antecipar possibilidades. O problema começa quando esse alerta permanece ligado por tempo demais.</p>\n        <p>Algumas pessoas vivem como se sempre houvesse algo prestes a dar errado. Mesmo em momentos de descanso, a mente continua listando tarefas, riscos e pendências. Com o tempo, isso pode afetar sono, alimentação, paciência, produtividade e relações.</p>\n        <h2>Sinais que merecem atenção</h2>\n        <ul>\n          <li>Preocupação constante e difícil de interromper.</li>\n          <li>Tensão no corpo, aperto no peito ou sensação de cansaço.</li>\n          <li>Medo de decepcionar, falhar ou perder o controle.</li>\n          <li>Evitação de conversas, decisões ou situações importantes.</li>\n          <li>Irritabilidade, culpa ou sensação de estar sempre atrasado para a vida.</li>\n        </ul>\n        <h2>Como a terapia pode ajudar?</h2>\n        <p>A terapia ajuda a entender o que a ansiedade tenta proteger. Às vezes ela aparece como tentativa de evitar erro, rejeição, conflito ou abandono. Em sessão, é possível observar pensamentos automáticos, reações do corpo e comportamentos que mantêm o ciclo ansioso.</p>\n        <p>O cuidado terapêutico não busca “desligar” emoções. Busca construir formas mais saudáveis de escutar sinais internos, avaliar riscos reais e agir com mais presença.</p>\n        <h2>Buscar ajuda é um passo de responsabilidade</h2>\n        <p>Quando a ansiedade começa a reduzir a liberdade de viver, descansar, decidir ou se relacionar, vale considerar apoio profissional. O sofrimento não precisa estar no auge para merecer cuidado.</p>\n        <p>Leia também a página sobre <a href=\"/temas/ansiedade.html\">terapia para ansiedade</a>, com orientação inicial e caminhos de cuidado.</p>",
+    "ctaTitle": "Ansiedade tem cuidado possível",
+    "ctaText": "Se a preocupação tem ocupado espaço demais, a terapia online pode ser um começo para olhar isso com acolhimento.",
+    "ctaButton": "Agendar pelo WhatsApp",
+    "datePublished": "2026-06-21",
+    "dateModified": "2026-08-07"
+  },
+  {
+    "slug": "depressao-e-cuidado-emocional",
+    "lang": "pt-BR",
+    "title": "Depressão e cuidado emocional | Carla Suzana Marinho",
+    "description": "Depressão não é fraqueza. Entenda sinais de sofrimento emocional e a importância de buscar cuidado psicológico.",
+    "canonical": "https://csmpsicologia.com/blog/depressao-e-cuidado-emocional.html",
+    "hreflangPt": "https://csmpsicologia.com/blog/depressao-e-cuidado-emocional.html",
+    "hreflangEn": "https://csmpsicologia.com/en/blog/depression-and-emotional-care.html",
+    "ogTitle": "Depressão não é fraqueza: é pedido de cuidado",
+    "ogDescription": "Um texto sobre sofrimento emocional, energia baixa e busca por apoio.",
+    "articleMeta": "Depressão • 5 min de leitura",
+    "headline": "Depressão não é fraqueza: é pedido de cuidado",
+    "lead": "Quando a energia emocional diminui por tempo prolongado, a pessoa não precisa enfrentar tudo sozinha.",
+    "bodyHtml": "<p>Depressão é muitas vezes confundida com falta de vontade, preguiça ou pessimismo. Essa leitura aumenta culpa e isolamento. O sofrimento depressivo pode afetar corpo, pensamento, sono, apetite, interesse, relações e capacidade de realizar tarefas simples.</p>\n        <p>Nem sempre a depressão aparece como choro constante. Às vezes aparece como indiferença, irritação, cansaço extremo, sensação de vazio ou dificuldade de sentir prazer. A pessoa pode continuar trabalhando e funcionando por fora, enquanto por dentro tudo parece pesado.</p>\n        <h2>Por que buscar terapia?</h2>\n        <p>A terapia oferece um espaço para nomear a dor sem reduzi-la a fraqueza. O processo pode ajudar a compreender pensamentos de desvalor, padrões de isolamento, excesso de autocobrança e formas de retomar pequenas ações possíveis.</p>\n        <p>Em alguns casos, o cuidado psicológico pode caminhar junto com avaliação médica. Cada situação precisa ser avaliada com responsabilidade e individualidade.</p>\n        <h2>Sinais que merecem atenção</h2>\n        <ul>\n          <li>Tristeza, vazio ou desânimo persistente.</li>\n          <li>Perda de interesse por atividades antes importantes.</li>\n          <li>Sono ou apetite muito alterados.</li>\n          <li>Cansaço que não melhora com descanso.</li>\n          <li>Pensamentos frequentes de culpa, inutilidade ou desesperança.</li>\n        </ul>\n        <p>Se houver risco de autoagressão ou pensamentos de morte, procure ajuda imediata em serviços de emergência da sua região. O site não substitui atendimento de urgência.</p>\n        <p>Leia também a página sobre <a href=\"/temas/depressao.html\">terapia para depressão</a>.</p>",
+    "ctaTitle": "Você não precisa nomear tudo sozinho",
+    "ctaText": "A terapia pode ser um espaço de cuidado para olhar a dor com respeito e responsabilidade.",
+    "ctaButton": "Agendar pelo WhatsApp",
+    "datePublished": "2026-06-21",
+    "dateModified": "2026-08-07"
+  },
+  {
+    "slug": "importancia-da-terapia",
+    "lang": "pt-BR",
+    "title": "Por que fazer terapia? | Carla Suzana Marinho",
+    "description": "Entenda por que fazer terapia pode ajudar adultos a cuidar da saúde emocional, organizar pensamentos e reconhecer limites.",
+    "canonical": "https://csmpsicologia.com/blog/importancia-da-terapia.html",
+    "hreflangPt": "https://csmpsicologia.com/blog/importancia-da-terapia.html",
+    "hreflangEn": "https://csmpsicologia.com/en/blog/why-therapy-matters.html",
+    "ogTitle": "Por que fazer terapia mesmo quando a vida parece seguir?",
+    "ogDescription": "Terapia como espaço de escuta, organização emocional e cuidado preventivo.",
+    "articleMeta": "Terapia • 5 min de leitura",
+    "headline": "Por que fazer terapia mesmo quando a vida parece seguir?",
+    "lead": "Terapia não precisa ser apenas um recurso para momentos extremos. Ela também pode ser um espaço de cuidado, clareza e prevenção.",
+    "bodyHtml": "<p>Muitas pessoas procuram terapia quando sentem que já chegaram ao limite. Isso é compreensível. Quando a ansiedade aumenta, o sono muda, a irritação cresce ou a tristeza fica pesada, pedir ajuda se torna mais evidente. Mas o processo terapêutico também pode começar antes desse ponto.</p>\n        <p>A terapia oferece um espaço reservado para falar sem precisar performar força, produtividade ou controle. Na rotina, muita gente responde “está tudo bem” enquanto tenta sustentar trabalho, família, relações, mudanças e cobranças internas. Em terapia, a pessoa pode olhar para esse acúmulo com mais honestidade.</p>\n        <h2>Terapia ajuda a nomear o que está confuso</h2>\n        <p>Nem sempre sabemos explicar o que sentimos. Às vezes aparece como cansaço, raiva, culpa, desânimo ou vontade de sumir das demandas. O acompanhamento psicológico ajuda a organizar esses sinais, entender padrões e reconhecer quais situações estão pedindo cuidado.</p>\n        <p>Esse processo não é sobre receber respostas prontas. É sobre construir perguntas melhores, perceber repetições e encontrar formas mais saudáveis de lidar com a própria história.</p>\n        <h2>Cuidar da saúde emocional também é prevenção</h2>\n        <p>Assim como uma pessoa pode cuidar do corpo antes de uma crise, também pode cuidar da saúde emocional antes de tudo desmoronar. Terapia pode apoiar adultos que desejam melhorar limites, compreender relacionamentos, lidar com transições, organizar rotina ou diminuir autocobrança.</p>\n        <p>O objetivo não é eliminar todos os problemas da vida. Isso seria irreal. O cuidado psicológico busca ampliar recursos para atravessar dificuldades com mais consciência, responsabilidade e acolhimento.</p>\n        <h2>Quando considerar buscar terapia?</h2>\n        <ul>\n          <li>Quando você sente que está carregando tudo sozinho.</li>\n          <li>Quando pequenas situações geram reações muito intensas.</li>\n          <li>Quando o descanso não recupera sua energia emocional.</li>\n          <li>Quando seus limites parecem sempre passar para depois.</li>\n          <li>Quando você quer se entender melhor, mesmo sem uma crise instalada.</li>\n        </ul>\n        <p>Buscar terapia é um gesto de cuidado. Não significa fraqueza, incapacidade ou fracasso. Significa reconhecer que a vida interna também merece atenção profissional.</p>\n        <p>Conheça também a modalidade de <a href=\"/temas/terapia-online.html\">terapia online</a> e como as sessões acontecem.</p>",
+    "ctaTitle": "Quer conversar sobre terapia online?",
+    "ctaText": "Carla Suzana Marinho atende adultos em terapia online, com acolhimento profundo e cuidado ético.",
+    "ctaButton": "Agendar pelo WhatsApp",
+    "datePublished": "2026-06-21",
+    "dateModified": "2026-08-07"
+  },
+  {
+    "slug": "tdah-em-adultos-e-terapia",
+    "lang": "pt-BR",
+    "title": "TDAH em adultos e terapia | Carla Suzana Marinho",
+    "description": "Entenda como a terapia pode ajudar adultos com TDAH a lidar com atenção, organização, impulsividade e autocobrança.",
+    "canonical": "https://csmpsicologia.com/blog/tdah-em-adultos-e-terapia.html",
+    "hreflangPt": "https://csmpsicologia.com/blog/tdah-em-adultos-e-terapia.html",
+    "hreflangEn": "https://csmpsicologia.com/en/blog/adhd-in-adults-and-therapy.html",
+    "ogTitle": "TDAH em adultos: como a terapia pode ajudar?",
+    "ogDescription": "Organização, atenção e autocobrança vistos com acolhimento.",
+    "articleMeta": "TDAH • 5 min de leitura",
+    "headline": "TDAH em adultos: como a terapia pode ajudar?",
+    "lead": "Para muitos adultos, o TDAH aparece misturado com culpa, atraso, bagunça interna e sensação de não dar conta.",
+    "bodyHtml": "<p>O TDAH em adultos não se resume a distração. Ele pode envolver dificuldade de iniciar tarefas, manter foco, organizar prioridades, regular impulsos, sustentar rotina e lidar com frustrações. Muitas pessoas chegam à vida adulta acreditando que são preguiçosas ou incapazes, quando na verdade precisam compreender melhor seu funcionamento.</p>\n        <h2>A terapia ajuda a sair da lógica da culpa</h2>\n        <p>Um ponto importante é separar responsabilidade de culpa. Responsabilidade significa construir estratégias possíveis. Culpa costuma paralisar. Em terapia, a pessoa pode reconhecer padrões sem transformar cada dificuldade em defeito de caráter.</p>\n        <p>Isso não significa justificar tudo pelo diagnóstico. Significa entender como o funcionamento atencional, emocional e comportamental impacta a vida e quais recursos podem apoiar a rotina.</p>\n        <h2>O que pode ser trabalhado?</h2>\n        <ul>\n          <li>Organização de tarefas e prioridades.</li>\n          <li>Autocobrança e comparação constante.</li>\n          <li>Impulsividade em decisões, fala ou consumo.</li>\n          <li>Procrastinação e dificuldade de começar.</li>\n          <li>Emoções intensas diante de erro, crítica ou frustração.</li>\n        </ul>\n        <h2>TDAH não define uma pessoa inteira</h2>\n        <p>A terapia pode ajudar o adulto a construir uma relação mais realista consigo mesmo. Em vez de tentar funcionar como todo mundo, a pessoa aprende a observar o que funciona para ela, quais ambientes ajudam, quais gatilhos atrapalham e quais estratégias são sustentáveis.</p>\n        <p>O acompanhamento psicológico também pode fazer parte de um cuidado integrado, quando necessário, junto a avaliação médica e outros profissionais.</p>\n        <p>Saiba mais na página sobre <a href=\"/temas/tdah.html\">terapia e avaliação para TDAH</a>, incluindo como funciona a avaliação presencial em Dourados/MS.</p>",
+    "ctaTitle": "Quer cuidar do TDAH com menos culpa?",
+    "ctaText": "A terapia online pode ajudar a construir organização interna com acolhimento e estratégia.",
+    "ctaButton": "Agendar pelo WhatsApp",
+    "datePublished": "2026-06-21",
+    "dateModified": "2026-08-07"
+  },
+  {
+    "slug": "terapia-cognitivo-comportamental",
+    "lang": "pt-BR",
+    "title": "Como funciona a TCC? | Carla Suzana Marinho",
+    "description": "Uma introdução simples sobre como funciona a terapia cognitivo-comportamental e a relação entre pensamentos, emoções e comportamentos.",
+    "canonical": "https://csmpsicologia.com/blog/terapia-cognitivo-comportamental.html",
+    "hreflangPt": "https://csmpsicologia.com/blog/terapia-cognitivo-comportamental.html",
+    "hreflangEn": "https://csmpsicologia.com/en/blog/how-cognitive-behavioral-therapy-works.html",
+    "ogTitle": "Como funciona a terapia cognitivo-comportamental?",
+    "ogDescription": "Entenda pensamentos, emoções e comportamentos no processo terapêutico.",
+    "articleMeta": "TCC • 6 min de leitura",
+    "headline": "Como funciona a terapia cognitivo-comportamental?",
+    "lead": "A TCC ajuda a observar como pensamentos, emoções e comportamentos se influenciam na vida diária.",
+    "bodyHtml": "<p>A terapia cognitivo-comportamental, conhecida como TCC, é uma abordagem psicológica que olha para a forma como interpretamos situações, sentimos emoções e reagimos no cotidiano. Ela parte da ideia de que não respondemos apenas ao que acontece, mas também ao significado que damos ao que acontece.</p>\n        <p>Imagine uma pessoa que recebe uma mensagem curta de alguém importante. Um pensamento possível é “fiz algo errado”. Esse pensamento pode gerar ansiedade, tensão no corpo e vontade de mandar várias mensagens para confirmar se está tudo bem. Em outra leitura, a pessoa pode pensar “talvez ela esteja ocupada” e reagir com menos sofrimento. A situação é parecida, mas a interpretação muda a experiência emocional.</p>\n        <h2>O que acontece nas sessões?</h2>\n        <p>Na TCC, terapeuta e paciente investigam juntos padrões que aparecem na rotina. Isso pode incluir pensamentos automáticos, crenças sobre si mesmo, emoções intensas, comportamentos de evitação e formas de enfrentamento que já não ajudam tanto.</p>\n        <p>O processo costuma ser colaborativo. A pessoa não é tratada como um problema a ser consertado, mas como alguém que pode aprender a reconhecer padrões, testar novas estratégias e construir recursos mais saudáveis.</p>\n        <h2>A TCC é só técnica?</h2>\n        <p>Não. Técnicas podem fazer parte do processo, mas a base continua sendo vínculo, escuta e compreensão da história de cada pessoa. Uma ferramenta só faz sentido quando respeita o contexto emocional, cultural e relacional do paciente.</p>\n        <h2>Para quais demandas a TCC pode ser usada?</h2>\n        <p>A TCC é frequentemente utilizada em demandas como ansiedade, depressão, TDAH, autocobrança, dificuldades de organização, baixa autoestima, conflitos relacionais e manejo de emoções. A indicação e o plano terapêutico dependem de avaliação profissional.</p>\n        <p>Mais do que “pensar positivo”, a TCC propõe pensar com mais precisão, flexibilidade e cuidado. O objetivo é ampliar consciência e criar caminhos possíveis para lidar com o que causa sofrimento.</p>\n        <p>Veja como a TCC aparece no dia a dia na página sobre <a href=\"/temas/terapia-online.html\">terapia online</a> e no tema <a href=\"/temas/ansiedade.html\">ansiedade</a>.</p>",
+    "ctaTitle": "Quer entender se a TCC faz sentido para você?",
+    "ctaText": "Uma conversa inicial pode ajudar a esclarecer dúvidas sobre o processo terapêutico online.",
+    "ctaButton": "Agendar pelo WhatsApp",
+    "datePublished": "2026-06-21",
+    "dateModified": "2026-08-07"
+  },
+  {
+    "slug": "terapia-online-para-brasileiros-fora",
+    "lang": "pt-BR",
+    "title": "Terapia online para brasileiros fora | Carla Suzana Marinho",
+    "description": "Terapia online para brasileiros vivendo fora do Brasil: acolhimento em português para adaptação, distância e saúde emocional.",
+    "canonical": "https://csmpsicologia.com/blog/terapia-online-para-brasileiros-fora.html",
+    "hreflangPt": "https://csmpsicologia.com/blog/terapia-online-para-brasileiros-fora.html",
+    "hreflangEn": "https://csmpsicologia.com/en/blog/online-therapy-for-brazilians-abroad.html",
+    "ogTitle": "Terapia online para brasileiros vivendo fora",
+    "ogDescription": "Como a escuta em português pode apoiar fases de adaptação e distância.",
+    "articleMeta": "Terapia online • 5 min de leitura",
+    "headline": "Terapia online para brasileiros vivendo fora",
+    "lead": "Mudar de país pode abrir caminhos, mas também pode trazer solidão, sobrecarga e saudade de ser compreendido na própria língua.",
+    "bodyHtml": "<p>Viver fora do Brasil envolve adaptação constante. Há novos horários, regras, idiomas, códigos sociais e formas de trabalhar. Mesmo quando a mudança foi desejada, o corpo e a mente podem sentir o impacto de estar longe de referências conhecidas.</p>\n        <p>Para muitos brasileiros, falar sobre sentimentos em português tem um valor especial. A língua materna carrega memória, afeto, humor, dor e detalhes que nem sempre aparecem com a mesma profundidade em outro idioma.</p>\n        <h2>O que pode aparecer nessa fase?</h2>\n        <ul>\n          <li>Solidão mesmo estando cercado de pessoas.</li>\n          <li>Culpa por estar longe da família.</li>\n          <li>Sensação de precisar provar que a mudança valeu a pena.</li>\n          <li>Cansaço por traduzir tudo, inclusive emoções.</li>\n          <li>Dificuldade de pertencer ao novo lugar sem perder vínculos antigos.</li>\n        </ul>\n        <h2>Como a terapia online pode ajudar?</h2>\n        <p>A terapia online cria um espaço de continuidade. A pessoa pode cuidar da saúde emocional sem depender da localização física, mantendo um vínculo terapêutico em português e com escuta clínica.</p>\n        <p>Esse cuidado pode apoiar fases de adaptação, ansiedade, tomada de decisão, limites familiares à distância, relacionamento, trabalho e construção de pertencimento.</p>\n        <h2>Atendimento online também precisa de ética</h2>\n        <p>Mesmo à distância, a terapia precisa preservar sigilo, combinado claro de horário, ambiente reservado e responsabilidade profissional. O formato online não diminui a seriedade do processo.</p>\n        <p>Veja também as páginas sobre <a href=\"/temas/terapia-online.html\">terapia online</a> e <a href=\"/temas/brasileiros-no-exterior.html\">brasileiros no exterior</a>.</p>",
+    "ctaTitle": "Está vivendo fora e precisa falar em português?",
+    "ctaText": "A terapia online pode oferecer um espaço de acolhimento para atravessar mudanças com mais clareza.",
+    "ctaButton": "Agendar pelo WhatsApp",
+    "datePublished": "2026-06-21",
+    "dateModified": "2026-08-07"
+  }
+];
+
+export const enBlogPosts: BlogPost[] = [
+  {
+    "slug": "adhd-in-adults-and-therapy",
+    "lang": "en",
+    "title": "ADHD in adults and therapy | Carla Suzana Marinho",
+    "description": "How therapy can support adults with ADHD-related organization, attention and self-criticism.",
+    "canonical": "https://csmpsicologia.com/en/blog/adhd-in-adults-and-therapy.html",
+    "hreflangPt": "https://csmpsicologia.com/blog/tdah-em-adultos-e-terapia.html",
+    "hreflangEn": "https://csmpsicologia.com/en/blog/adhd-in-adults-and-therapy.html",
+    "ogTitle": "ADHD in adults: how can therapy help?",
+    "ogDescription": "Organization, attention and self-criticism with care and strategy.",
+    "articleMeta": "ADHD - 4 min read",
+    "headline": "ADHD in adults: how can therapy help?",
+    "lead": "For many adults, attention and organization difficulties are accompanied by self-criticism, exhaustion and a feeling of always being late.",
+    "bodyHtml": "<p>Therapy can be a place to understand functioning with less judgment. Instead of reducing the person to symptoms, the process considers history, routine, demands, emotions and relationships.</p><h2>Beyond productivity</h2><p>Care may include building realistic strategies for organization, observing avoidance patterns, working with emotional regulation and reducing harsh self-talk.</p><h2>Individualized support</h2><p>Each person experiences ADHD differently. Therapy helps translate general information into practical care that respects context and limits.</p><p>Learn more on the page about <a href=\"/en/topics/adhd.html\">therapy for ADHD</a>, including how the in-person assessment works in Dourados/MS.</p>",
+    "ctaTitle": "Want to talk about ADHD and therapy?",
+    "ctaText": "Send a message to ask about online sessions.",
+    "ctaButton": "Book on WhatsApp",
+    "datePublished": "2026-06-21",
+    "dateModified": "2026-08-07"
+  },
+  {
+    "slug": "anxiety-when-to-seek-therapy",
+    "lang": "en",
+    "title": "Anxiety and therapy | Carla Suzana Marinho",
+    "description": "Common signs that anxiety may be asking for psychological care.",
+    "canonical": "https://csmpsicologia.com/en/blog/anxiety-when-to-seek-therapy.html",
+    "hreflangPt": "https://csmpsicologia.com/blog/ansiedade-quando-buscar-terapia.html",
+    "hreflangEn": "https://csmpsicologia.com/en/blog/anxiety-when-to-seek-therapy.html",
+    "ogTitle": "When does anxiety begin to ask for care?",
+    "ogDescription": "Common signs that worry has become heavy in daily life.",
+    "articleMeta": "Anxiety - 4 min read",
+    "headline": "When does anxiety begin to ask for care?",
+    "lead": "Anxiety can be a natural reaction, but it may deserve attention when it becomes frequent, intense or limiting.",
+    "bodyHtml": "<p>Worry is part of life. It can help us prepare, evaluate risks and organize decisions. The difficulty begins when the body remains on alert even in situations that do not require such intensity.</p><h2>Signs to observe</h2><p>Persistent tension, racing thoughts, irritability, sleep changes, avoidance and difficulty resting can indicate that anxiety is occupying too much space.</p><h2>Therapy can help organize the experience</h2><p>Psychological care does not promise to remove all anxiety. It can help understand triggers, identify thought patterns and build strategies that fit daily life.</p><p>Read also the page on <a href=\"/en/topics/anxiety.html\">therapy for anxiety</a>, with initial guidance and paths for care.</p>",
+    "ctaTitle": "Would you like support with anxiety?",
+    "ctaText": "Send a message to ask about online therapy and next steps.",
+    "ctaButton": "Book on WhatsApp",
+    "datePublished": "2026-06-21",
+    "dateModified": "2026-08-07"
+  },
+  {
+    "slug": "depression-and-emotional-care",
+    "lang": "en",
+    "title": "Depression and emotional care | Carla Suzana Marinho",
+    "description": "Depression, emotional pain and the importance of professional care without stigma.",
+    "canonical": "https://csmpsicologia.com/en/blog/depression-and-emotional-care.html",
+    "hreflangPt": "https://csmpsicologia.com/blog/depressao-e-cuidado-emocional.html",
+    "hreflangEn": "https://csmpsicologia.com/en/blog/depression-and-emotional-care.html",
+    "ogTitle": "Depression is not weakness. It is a call for care.",
+    "ogDescription": "A conversation about emotional pain, low energy and professional support.",
+    "articleMeta": "Depression - 4 min read",
+    "headline": "Depression is not weakness. It is a call for care.",
+    "lead": "Emotional pain, persistent tiredness and withdrawal deserve attention. Seeking help is not a sign of failure.",
+    "bodyHtml": "<p>Depression can affect energy, motivation, sleep, appetite, concentration and the way a person sees themselves and the future. It is not laziness or lack of willpower.</p><h2>Listening without judgment</h2><p>Therapy offers a confidential space to understand suffering, observe patterns and build possible steps. The process respects each person's rhythm and may be part of a broader care network.</p><h2>When to seek support</h2><p>If sadness, emptiness, hopelessness or loss of interest persists, professional support can help evaluate what is happening and what care is needed.</p><p>Read also the page on <a href=\"/en/topics/depression.html\">therapy for depression</a>.</p>",
+    "ctaTitle": "Would you like to ask about therapy?",
+    "ctaText": "Send a message to talk about availability and online care.",
+    "ctaButton": "Book on WhatsApp",
+    "datePublished": "2026-06-21",
+    "dateModified": "2026-08-07"
+  },
+  {
+    "slug": "how-cognitive-behavioral-therapy-works",
+    "lang": "en",
+    "title": "How does CBT work? | Carla Suzana Marinho",
+    "description": "A clear introduction to cognitive behavioral therapy and the relationship between thoughts, emotions and behavior.",
+    "canonical": "https://csmpsicologia.com/en/blog/how-cognitive-behavioral-therapy-works.html",
+    "hreflangPt": "https://csmpsicologia.com/blog/terapia-cognitivo-comportamental.html",
+    "hreflangEn": "https://csmpsicologia.com/en/blog/how-cognitive-behavioral-therapy-works.html",
+    "ogTitle": "How does cognitive behavioral therapy work?",
+    "ogDescription": "An introduction to the link between thoughts, emotions and behavior.",
+    "articleMeta": "CBT - 4 min read",
+    "headline": "How does cognitive behavioral therapy work?",
+    "lead": "Cognitive behavioral therapy, or CBT, helps observe the relationship between thoughts, emotions, body reactions and actions.",
+    "bodyHtml": "<p>CBT starts from the idea that the way we interpret situations influences how we feel and how we respond. This does not mean that suffering is imaginary. It means that understanding patterns can open new possibilities.</p>\n        <h2>A collaborative process</h2>\n        <p>In therapy, patient and psychologist work together to identify repetitive thoughts, emotional triggers and behaviors that may maintain suffering. The process respects each person's pace and context.</p>\n        <h2>Practical, but not simplistic</h2>\n        <p>CBT may include reflection, emotional education, behavioral experiments and strategies for daily life. These resources are not formulas; they are adapted to the person's story and needs.</p>\n        <p>See how CBT shows up in day-to-day care on the page about <a href=\"/en/topics/online-therapy.html\">online therapy</a>.</p>",
+    "ctaTitle": "Looking for CBT-informed therapy?",
+    "ctaText": "Send a message to ask about availability and online therapy format.",
+    "ctaButton": "Book on WhatsApp",
+    "datePublished": "2026-06-21",
+    "dateModified": "2026-08-07"
+  },
+  {
+    "slug": "online-therapy-for-brazilians-abroad",
+    "lang": "en",
+    "title": "Online therapy for Brazilians abroad | Carla Suzana Marinho",
+    "description": "Online therapy for Brazilians living abroad and the importance of being heard in Portuguese.",
+    "canonical": "https://csmpsicologia.com/en/blog/online-therapy-for-brazilians-abroad.html",
+    "hreflangPt": "https://csmpsicologia.com/blog/terapia-online-para-brasileiros-fora.html",
+    "hreflangEn": "https://csmpsicologia.com/en/blog/online-therapy-for-brazilians-abroad.html",
+    "ogTitle": "Online therapy for Brazilians living abroad",
+    "ogDescription": "How being heard in Portuguese can support adaptation and distance.",
+    "articleMeta": "Online therapy - 4 min read",
+    "headline": "Online therapy for Brazilians living abroad",
+    "lead": "Living in another country can bring growth and discovery, but it may also bring loneliness, cultural adaptation and distance from familiar references.",
+    "bodyHtml": "<p>For many Brazilians abroad, being heard in Portuguese makes it easier to access emotions, memories and nuances of personal history. Language can be part of belonging.</p><h2>Care across contexts</h2><p>Online therapy can support people dealing with adaptation, identity, relationships, family distance, work pressure and transitions. Sessions happen by video call, with privacy and clear agreements.</p><h2>Portuguese and English</h2><p>Depending on the person's needs, sessions can happen in Portuguese or English, with attention to cultural context and emotional safety.</p><p>See also the pages on <a href=\"/en/topics/online-therapy.html\">online therapy</a> and <a href=\"/en/topics/brazilians-abroad.html\">Brazilians abroad</a>.</p>",
+    "ctaTitle": "Looking for online therapy while abroad?",
+    "ctaText": "Send a message to ask about format, availability and next steps.",
+    "ctaButton": "Book on WhatsApp",
+    "datePublished": "2026-06-21",
+    "dateModified": "2026-08-07"
+  },
+  {
+    "slug": "why-therapy-matters",
+    "lang": "en",
+    "title": "Why consider therapy? | Carla Suzana Marinho",
+    "description": "Why therapy can support emotional care, clarity and prevention even when life seems to continue.",
+    "canonical": "https://csmpsicologia.com/en/blog/why-therapy-matters.html",
+    "hreflangPt": "https://csmpsicologia.com/blog/importancia-da-terapia.html",
+    "hreflangEn": "https://csmpsicologia.com/en/blog/why-therapy-matters.html",
+    "ogTitle": "Why consider therapy even when life seems to go on?",
+    "ogDescription": "Therapy as a space for listening, emotional organization and preventive care.",
+    "articleMeta": "Therapy - 4 min read",
+    "headline": "Why consider therapy even when life seems to go on?",
+    "lead": "Therapy does not need to be only a resource for extreme moments. It can also be a space for care, clarity and prevention.",
+    "bodyHtml": "<p>Many people seek therapy when they feel they have reached a limit. That is understandable. When anxiety increases, sleep changes, irritation grows or sadness becomes heavy, asking for help may become more visible.</p>\n        <p>But the therapeutic process can also begin before that point. Therapy offers a reserved space to speak without needing to perform strength, productivity or control.</p>\n        <h2>Therapy helps name what feels confusing</h2>\n        <p>We do not always know how to explain what we feel. Sometimes it appears as tiredness, anger, guilt, discouragement or a desire to disappear from demands. Psychological care helps organize these signs and understand patterns.</p>\n        <h2>Emotional care can also be preventive</h2>\n        <p>The goal is not to eliminate every problem in life. Psychological care can expand resources to face difficulties with more awareness, responsibility and self-respect.</p>\n        <ul>\n          <li>When you feel you are carrying everything alone.</li>\n          <li>When small situations bring intense reactions.</li>\n          <li>When rest no longer restores emotional energy.</li>\n          <li>When you want to understand yourself better, even without a crisis.</li>\n        </ul>\n        <p>Learn more about the <a href=\"/en/topics/online-therapy.html\">online therapy</a> format and how sessions happen.</p>",
+    "ctaTitle": "Would you like to talk about online therapy?",
+    "ctaText": "Carla Suzana Marinho offers online therapy with ethical, careful and confidential listening.",
+    "ctaButton": "Book on WhatsApp",
+    "datePublished": "2026-06-21",
+    "dateModified": "2026-08-07"
+  }
+];

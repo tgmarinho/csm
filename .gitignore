@@ -16,6 +16,9 @@ playwright-report
 
 # production
 /build
+/dist
+/.astro
+/.wrangler
 
 # misc
 .context

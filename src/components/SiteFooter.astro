@@ -1,0 +1,45 @@
+---
+import { Image } from "astro:assets";
+import logoImg from "../assets/img/logo_psi_2.png";
+import { CONTACT, type Locale } from "../data/site";
+
+interface Props {
+  lang: Locale;
+  quoteLine?: string;
+  backLink?: { label: string; href: string };
+}
+
+const { lang, quoteLine, backLink } = Astro.props;
+const isEn = lang === "en";
+const waHref = isEn ? CONTACT.whatsappEn : CONTACT.whatsappPt;
+const defaultQuote = isEn
+  ? "Online therapy in English and Portuguese."
+  : "Atendimento online em português e inglês.";
+---
+
+<footer class="site-footer">
+  <div class="footer-brand">
+    <Image
+      src={logoImg}
+      alt={isEn ? "CSM Psychology" : "CSM Psicologia"}
+      width={96}
+      height={74}
+      format="webp"
+      loading="lazy"
+    />
+    <div>
+      <p>
+        {isEn
+          ? "Carla Suzana Marinho - Clinical psychologist"
+          : "Carla Suzana Marinho - Psicóloga clínica"}
+      </p>
+      <p class={quoteLine ? "footer-quote" : undefined}>{quoteLine ?? defaultQuote}</p>
+    </div>
+  </div>
+  <nav class="footer-links" aria-label={isEn ? "Contact links" : "Links de contato"}>
+    <a href={waHref} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    <a href={CONTACT.social.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
+    <a href={CONTACT.emailHref}>E-mail</a>
+    {backLink && <a href={backLink.href}>{backLink.label}</a>}
+  </nav>
+</footer>

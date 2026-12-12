@@ -1,0 +1,44 @@
+---
+import { Image } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import logoImg from "../assets/img/logo_psi_2.png";
+---
+
+<BaseLayout
+  lang="pt-BR"
+  title="Página não encontrada | CSM Psicologia"
+  description="Página não encontrada - CSM Psicologia."
+  robots="noindex, follow"
+  showWhatsappFloat={false}
+>
+  <main id="conteudo" class="success-shell">
+    <section class="success-card" aria-labelledby="not-found-title">
+      <a class="brand" href="/#inicio" aria-label="Voltar para CSM Psicologia">
+        <Image
+          src={logoImg}
+          alt="CSM Psicologia"
+          width={80}
+          height={62}
+          format="webp"
+          loading="eager"
+        />
+        <span>
+          <strong>Carla Suzana Marinho</strong>
+          <small>Psicóloga clínica e Neuropsicóloga</small>
+        </span>
+      </a>
+      <p class="hero-badge">404</p>
+      <h1 id="not-found-title">
+        <span>Página não encontrada.</span>
+        <span>Vamos voltar ao caminho certo.</span>
+      </h1>
+      <p class="hero-lead">
+        O endereço acessado pode ter mudado ou não existir mais. Você pode voltar para a página
+        inicial e continuar navegando.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="/">Voltar para a home</a>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

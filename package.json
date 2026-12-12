@@ -4,20 +4,31 @@
   "private": true,
   "homepage": "https://csmpsicologia.com",
   "scripts": {
-    "start": "npx serve public -l 3838",
-    "build": "node scripts/stamp-assets.mjs",
+    "dev": "astro dev --port 3838",
+    "start": "astro dev --port 3838",
+    "build": "astro build",
+    "preview": "astro preview --port 3838",
     "audit:lhci": "npm run build && lhci autorun",
-    "check": "npm run build && npm run check:html && npm run images:check && npm run check:links",
-    "check:html": "html-validate \"public/**/*.html\"",
+    "check": "npm run check:astro && npm run build && npm run check:html && npm run check:links",
+    "check:astro": "astro check",
+    "check:html": "html-validate \"dist/**/*.html\"",
     "check:links": "node scripts/check-links.mjs",
-    "images:build": "node scripts/optimize-images.mjs --write",
-    "images:check": "node scripts/optimize-images.mjs --check"
+    "deploy": "npm run build && wrangler deploy"
   },
   "devDependencies": {
+    "@astrojs/check": "^0.9.8",
     "@lhci/cli": "^0.15.1",
     "html-validate": "^11.6.2",
     "linkinator": "^8.0.3",
     "serve": "^14.2.4",
-    "sharp": "^0.35.3"
+    "sharp": "^0.35.3",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.173.1"
+  },
+  "dependencies": {
+    "astro": "^6.4.8"
+  },
+  "overrides": {
+    "@astrojs/language-server": "2.16.16"
   }
 }
